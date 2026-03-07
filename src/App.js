@@ -43,7 +43,7 @@ async function callClaude(prompt, system = "You are MedAI. Respond with valid JS
   try {
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method:"POST",
-      headers:{ "Content-Type":"application/json", "x-api-key":CLAUDE_API_KEY, "anthropic-version":"2023-06-01", "anthropic-dangerous-direct-browser-access":"true" },
+      headers:{ "Content-Type":"application/json", "x-api-key":"", "anthropic-version":"2023-06-01", "anthropic-dangerous-direct-browser-access":"true" },
       body:JSON.stringify({ model:"claude-sonnet-4-20250514", max_tokens:1000, system, messages:[{ role:"user", content:prompt }] })
     });
     return (await r.json()).content?.[0]?.text || "";
@@ -245,7 +245,7 @@ export default function MedAI() {
       const history = [...chatMessages, userMsg].map(m => ({ role: m.role==="assistant"?"assistant":"user", content:m.text }));
       const r = await fetch("https://api.anthropic.com/v1/messages", {
         method:"POST",
-        headers:{ "Content-Type":"application/json", "x-api-key":CLAUDE_API_KEY, "anthropic-version":"2023-06-01", "anthropic-dangerous-direct-browser-access":"true" },
+        headers:{ "Content-Type":"application/json", "x-api-key":"", "anthropic-version":"2023-06-01", "anthropic-dangerous-direct-browser-access":"true" },
         body:JSON.stringify({ model:"claude-sonnet-4-20250514", max_tokens:400, system:MEDBOT_SYSTEM, messages:history })
       });
       const d = await r.json();
